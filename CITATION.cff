@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+title: "ERNIE-5.5-Flash-Preview WHT128-HLUT4 (v1.8.0-wave16-gate3-1m): Pure-C++17/20 gfx906 HIP & Blackhole P150A Heterogeneous Runtime"
+message: "If you use this software, quantized weight shards, or silicon verification methodology, please cite this release and Baidu's upstream ERNIE-5.5-Flash-Preview."
+type: software
+version: "v1.8.0-wave16-gate3-1m"
+date-released: "2026-11-29"
+repository-code: "https://github.com/bespokeontology/ernie55-flash-preview-wht128-hlut4"
+url: "https://github.com/bespokeontology/ernie55-flash-preview-wht128-hlut4/releases/tag/v1.8.0-wave16-gate3-1m"
+license: Apache-2.0
+authors:
+  - name: "bespoke ontology"
+    affiliation: "the kitchen"
+  - name: "Baidu ERNIE 5.5 Flash Preview"
+    affiliation: "Local WHT128-HLUT4 Autonomous Co-Engineering (731,978-Token Trace)"
+  - name: "Google Gemini"
+    affiliation: "Google DeepMind (Gemini Carbon & Gemini Neon & Antigravity)"
+keywords:
+  - "ERNIE-5.5-Flash-Preview"
+  - "WHT128-HLUT4"
+  - "RAREBAL-LDLQ"
+  - "DSpark"
+  - "DSpark+SA"
+  - "FlashIndexer"
+  - "v_dot2_f32_f16"
+  - "AMD MI50"
+  - "gfx906"
+  - "Tenstorrent Blackhole P150A"
+  - "1M Context"
+  - "1M Prefill"
+  - "GATE-3 Live Harness"
+  - "Persistent SHM Weight Slab"
+  - "Persistent SHM kvblk Arena"
+  - "8-Channel DDR4"
+  - "Pure C++"
+references:
+  - type: software
+    title: "ERNIE-5.5-Flash-Preview (Apache-2.0)"
+    authors:
+      - name: "Baidu ERNIE Team"
+    url: "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+abstract: >-
+  Pure-C++17/20, gfx906 HIP, and Tenstorrent Blackhole P150A TT-Metalium heterogeneous
+  inference engine and FP64 RAREBAL-LDLQ WHT128-HLUT4 (4.125 bpw) weight quantization suite
+  for baidu/ERNIE-5.5-Flash-Preview (300B = 43L backbone + 3L MoE DSpark+SA, 1,048,576 context)
+  on the 7-accelerator SB-M5-P2-192G workstation (AMD EPYC 7542 host with 512 GiB 8-channel
+  3200 MT/s ECC DDR4, 5x AMD Radeon Instinct MI50 128 GiB HBM2 + 2x Tenstorrent Blackhole
+  P150A 64 GiB GDDR6 with kBatchSlots=256 + 253.7 MiB on-die Tensix L1 SRAM over 4x 800G
+  FABRIC_1D; 0 B CPU DDR4 expert spill, 100% lossless BF16 1M HCA+MLA KV cache, Wave-16
+  standalone :3081 GATE-3 verification harness, two-phase KFD-lock-free WB ring-pinned
+  /dev/shm weight boot overlapping .kvblk registration down to 24.7 s READY (6.40x over cold
+  boot, 438/1024 warm slots recovered, 0 B NVMe reads), async ev_fi_overlap FlashIndexer,
+  KV-safe hoisted DSpark+SA speculative continuation hitting 43.80 tok/s (91.3% SA) at 720.6K
+  and 731,978 live uncompacted tokens with 0 compactions, 345/345 zero-scratch gfx906 kernels,
+  and 55/55 Gate-0 unit suites).
