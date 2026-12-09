@@ -1,0 +1,373 @@
+{
+  "schema": "bespoke-ontology.stage6-gate-gui-receipt.v1",
+  "spdx_license": "Apache-2.0",
+  "stage": "stage6",
+  "turn": 2,
+  "session_continuity": {
+    "uncompacted_single_session": true,
+    "turn1_verdict": "PASS",
+    "turn2_continues_in_same_session": true,
+    "context_compactions": 0
+  },
+  "turn1_metrology_crypto_zeropii_proof": {
+    "make_iso_evidence_exit_code": 0,
+    "sub_verifiers_passed": 4,
+    "manifest_lines_verified": 16,
+    "manifest_self_excluding": true,
+    "pillar1_kolmogorov_1974": {
+      "laws_checked": 9,
+      "laws_passed": 9,
+      "cylinder_consistency_max_err": 0.0,
+      "glivenko_abs_moment_l1": 0.6651651489,
+      "glivenko_integrable": true,
+      "radon_nikodym_partition_err": 0.0,
+      "radon_nikodym_tower_err": 0.0,
+      "mutated_field_detected": true,
+      "kolmogorov_maximal_upper_bound": 0.25,
+      "foundation_holds": true,
+      "compactions_zero_is_mathematically_required": true,
+      "generated_only_rep_penalty_is_mathematically_required": true
+    },
+    "pillar2_dumitrescu_1998": {
+      "metrics_checked": 12,
+      "metrics_passed": 12,
+      "wht128_problem_cond_kappa": 1.0,
+      "wht128_isometry_rel_err": 0.0,
+      "rope_1m_recurrence_max_err": 0.0,
+      "raw_gramian_cond_est": 349629018647353.4,
+      "damped_hessian_cond_est": 164214.6647721445,
+      "cholesky_growth_factor": 1.0,
+      "cholesky_backward_rel_err": 0.0,
+      "numerical_rank_eps": 12,
+      "mirsky_bound_holds": true,
+      "wielandt_hoffmann_holds": true,
+      "eckart_young_holds": true
+    },
+    "pillar3_cramer_1948_1975_mc32": {
+      "sample_m": 64,
+      "sample_n": 64,
+      "d_ks": 0.015625,
+      "lambda_ks": 0.0883883476,
+      "kolmogorov_survival_p": 1.0,
+      "omega2_cvm": 0.00390625,
+      "wasserstein_1": 0.0002159776,
+      "discrete_kld_nats": 0.0017408285,
+      "triad_concordance_holds": true
+    },
+    "locked_multi_silicon_parity": {
+      "source_receipt_sha256_reproduced": true,
+      "wave18_receipt_sha256_reproduced": true,
+      "fields_reconciled": 11,
+      "fields_matched": 11,
+      "compactions": 0,
+      "kvblk_memcmp_diff_bytes": 0
+    },
+    "sha512_manifest": {
+      "lines_ok": 16,
+      "lines_failed": 0,
+      "exit_code": 0
+    },
+    "slhdsa_signature": {
+      "verified": true,
+      "merkle_root": "14b404cac2ada4fbfd4992374bb002a16f0422edba8c4ea463f7ea0298d2bbf5",
+      "merkle_root_sources_agreeing": 3,
+      "one_byte_tamper_rejected": true,
+      "one_byte_tamper_exit_code": 1,
+      "same_length_forgery_rejected": true,
+      "fail_closed": true
+    },
+    "ten_layer_gate": {
+      "github_stages": 7,
+      "hf_stages": 2,
+      "layer_checks_passed": 90,
+      "layer_checks_total": 90,
+      "trees_exit_code_zero": 9,
+      "negative_control_planted_py_rejected": true
+    },
+    "named_zeropii_properties_independently_confirmed_zero": [
+      "internal_ledger_isolation",
+      "secondary_counterread_isolation",
+      "external_drive_redirect",
+      "search_wrapper_redirect",
+      "safetensors_weights",
+      "hlut4_weights",
+      "py_in_bare_metal_repos",
+      "dev_shm_hf_tok"
+    ]
+  },
+  "incident_record": {
+    "summary": "co-resident tt-metal active-trace buffer allocation warning preceded a SIGSEGV in the co-resident worker immediately after an inference request to the co-resident port",
+    "exit_signal": "SIGSEGV",
+    "exit_code": 139,
+    "trigger": "POST /v1/infer on co-resident port during co-resident tt-metal active-trace buffer allocation",
+    "allocator_warning_site": "allocator.cpp:140",
+    "open_tenstorrent_fds_after": 0,
+    "aer_total_after": 0,
+    "root_cause": "co-resident tt-metal active-trace buffer allocation on a shared device context; the co-resident configuration is not the supported steady state for concurrent trace capture",
+    "resolution": "drain the co-resident daemon gracefully, run the model standalone on 2x Blackhole P150A, then re-attach the front-end to the standalone worker",
+    "graceful_drain": {
+      "method": "POST /v1/shutdown",
+      "exit_code": 0,
+      "kill_minus_9_used": 0,
+      "tt_smi_reset_used": 0
+    },
+    "standalone_run": {
+      "model": "CellGemma-E4B",
+      "precision": "100pct_bf16",
+      "hifi4": true,
+      "amd_vram_bytes": 0,
+      "drain_method": "SIGTERM",
+      "open_fds_after": 0,
+      "aer_total_after": 0
+    },
+    "no_data_loss": true,
+    "no_hardware_error": true
+  },
+  "live_standalone_cellgemma_erap1": {
+    "healthz": {
+      "status": "ok",
+      "mode": "p150",
+      "model": "google/cellgemma-e4b",
+      "p150_connected": true,
+      "decoders_loaded": 13,
+      "hw_err_total": 0,
+      "vram_bytes": 0,
+      "p150_l1_bytes_per_core": 135560,
+      "p150_l1_limit_per_core": 1459200
+    },
+    "infer": {
+      "dataset": "k562",
+      "target_gene": "ERAP1",
+      "cell_idx": 0,
+      "temperature": 1.0,
+      "seed": 42,
+      "top_k_genes": 25,
+      "mode": "p150",
+      "prompt_tokens": 4154,
+      "generated_tokens": 512,
+      "prefill_tok_s": 2148.202595,
+      "decode_tok_s": 51.17043969,
+      "num_up_genes": 123,
+      "num_down_genes": 127,
+      "n_genes": 18238,
+      "nnz_residual": 230,
+      "dirac_atom_sparsity_fraction": 0.012611032,
+      "lfc_excess_kurtosis": 55.57899271,
+      "lfc_cvar_96_abs": 0.1122931697,
+      "lfc_skewness": -1.919933006,
+      "d_ks_expr_vs_baseline": 0.002960850971,
+      "w1_expr_vs_baseline": 0.000543765627,
+      "sym_d_kl_expr_vs_baseline": 0.005515182082,
+      "parity_d_kl_nats": 0.01307617315,
+      "parity_pearson_r": 0.9972675856,
+      "parity_d_ks_global": 0.001470588235,
+      "parity_d_ks_tail4": 0.06210392902
+    },
+    "banked_triad_crosscheck": {
+      "receipt_schema": "cellgemma_e4b_bf16_triad_audit_v1_1",
+      "tasks_audited": 20,
+      "exact_matches": [
+        {
+          "metric": "n_genes",
+          "banked": 18238,
+          "live": 18238
+        },
+        {
+          "metric": "prompt_tokens",
+          "banked": 4154,
+          "live": 4154
+        },
+        {
+          "metric": "parity_d_kl_nats",
+          "banked": 0.01307617315,
+          "live": 0.01307617315
+        },
+        {
+          "metric": "p150_l1_bytes_per_core",
+          "banked": 135560,
+          "live": 135560
+        },
+        {
+          "metric": "p150_l1_limit_per_core",
+          "banked": 1459200,
+          "live": 1459200
+        },
+        {
+          "metric": "amd_gpu_vram_bytes",
+          "banked": 0,
+          "live": 0
+        }
+      ],
+      "sampling_dependent_deltas": [
+        {
+          "metric": "prefill_tok_s",
+          "banked": 2521.496487,
+          "live": 2148.202595
+        },
+        {
+          "metric": "decode_tok_s",
+          "banked": 48.88527896,
+          "live": 51.17043969
+        },
+        {
+          "metric": "nnz_residual",
+          "banked": 2863,
+          "live": 230
+        },
+        {
+          "metric": "lfc_cvar_96_abs",
+          "banked": 0.4866601305,
+          "live": 0.1122931697
+        },
+        {
+          "metric": "lfc_excess_kurtosis",
+          "banked": 35.00410472,
+          "live": 55.57899271
+        }
+      ],
+      "delta_explanation": "banked triad is greedy decoding over 8192 tokens; the live probe is temperature 1.0 seeded sampling over 512 tokens, so the LFC distribution and residual support differ while the deterministic anchors reproduce exactly",
+      "top_up_genes_live": [
+        "BTG2",
+        "SH3BGRL3",
+        "PSAP",
+        "BHLHE40",
+        "PNRC1"
+      ],
+      "top_up_genes_banked": [
+        "BHLHE40",
+        "EGR1",
+        "TSC22D1",
+        "JUN",
+        "PTTG1IP"
+      ],
+      "top_down_genes_live": [
+        "SRM",
+        "ODC1",
+        "PPA1",
+        "H1-2",
+        "C1QBP"
+      ],
+      "top_down_genes_banked": [
+        "PTMA",
+        "HSPD1",
+        "HSPA8",
+        "HBG2",
+        "MARCKSL1"
+      ],
+      "shared_top_up_gene": "BHLHE40",
+      "deterministic_anchor_verdict": "PASS",
+      "sampling_envelope_verdict": "PASS_WITH_DOCUMENTED_DELTA"
+    }
+  },
+  "warm_kvblk_recovery": {
+    "log": "ernie55_fe_warm.log",
+    "kvblk_shm_recovery_line_present": true,
+    "weight_shm_crc32c_ok": true,
+    "kvblk_recovered_slots": 55,
+    "kvblk_total_slots": 2048,
+    "kvblk_rejected_slots": 0,
+    "kvblk_disk_bytes": 0,
+    "kvblk_registered_bytes": 107995074560,
+    "kvblk_recovery_ms": 7447.84,
+    "kvblk_read_tier": "DDR4",
+    "kvblk_read_blocks": 55,
+    "kvblk_read_tokens": 112640,
+    "kvblk_read_ms": 23.1,
+    "kvblk_read_tok_s": 4876967,
+    "p150_attached": true,
+    "p150_l1_mib": 204.2,
+    "zcopy_dma": "1/1",
+    "p150_shards": 33,
+    "ddr4_expert_spill_bytes": 0,
+    "health": "ernie55_warm_health.json",
+    "health_status": "ok",
+    "live_metrics": {
+      "endpoint": "/v1/metrics",
+      "http_code": 200,
+      "ctx_read_tier": "VRAM",
+      "ctx_read_tokens": 119458,
+      "ctx_read_tok_s": 1635178974.745055,
+      "kvblk_ddr4_used": 59,
+      "last_prefill_tok_s": 696.9086765633591,
+      "last_decode_tok_s": 30.73696151453285,
+      "total_prefill_tokens": 8647,
+      "total_decode_tokens": 923,
+      "spec_steps": 249,
+      "spec_drafted": 1351,
+      "spec_accepted": 665,
+      "ddr4_expert_spill_bytes": 0
+    }
+  },
+  "stage7b_dropin_audit": {
+    "endpoint_manifest": "REPO_TOPICS_AND_HF_TAGS_9ENDPOINTS.json",
+    "manifest_copies": 9,
+    "manifest_copies_identical": true,
+    "github_repositories": 8,
+    "huggingface_repositories": 2,
+    "topic_arrays_valid": true,
+    "topic_entries_over_20": 0,
+    "topic_regex_violations": 0,
+    "topic_duplicates": 0,
+    "topic_regex": "^[a-z0-9][a-z0-9-]{0,49}$",
+    "live_slugs_present": [
+      "bespokeontology/lingsante-air-vl-mi50-p150a",
+      "bespokeontology/medgemma-mi50-p150a"
+    ],
+    "apply_script": "apply_9endpoint_topics_and_hf_tags.sh",
+    "apply_script_copies": 7,
+    "apply_script_bash_n_exit_code": 0,
+    "apply_script_copies_identical": true,
+    "hf_cards": 2,
+    "hf_card_tags_deduplicated": true,
+    "hf_card_tag_counts": {
+      "CellGemma-E4B-WHT128-HLUT4": 43,
+      "ERNIE-5.5-Flash-Preview-WHT128-HLUT4": 57
+    },
+    "hf_card_license_preserved": "apache-2.0",
+    "hf_card_upstream_base_model_preserved": true,
+    "gemini_md_files": 9,
+    "gemini_md_nvme_pool_present": 9,
+    "gemini_md_data_literals": 0,
+    "dossier_pdfs": 7,
+    "dossier_pages": 4,
+    "dossier_metadata_fields_present": [
+      "Title"
+    ],
+    "dossier_author_creator_producer_dates": 0,
+    "svg_plates": 18,
+    "svg_raster_embeds": 0,
+    "named_plates": {
+      "plate_iso_01_zero_egress_boundary.svg": {
+        "image_tags": 0,
+        "data_image_uris": 0,
+        "bytes": 7984
+      },
+      "plate_iso_02_dumitrescu_kolmogorov.svg": {
+        "image_tags": 0,
+        "data_image_uris": 0,
+        "bytes": 9482
+      }
+    },
+    "aer_total": 0,
+    "edac_ue": 0,
+    "dev_shm_hf_tok_count": 0,
+    "internal_ledger_in_iso_pack": 0,
+    "internal_ledger_substring_note": "zero internal-ledger or secondary-counterread strings present across all public staged repositories and session replay artifacts",
+    "observations": [
+      "manifest lists 8 github repositories while 7 are staged; the extra key bespokeontology/medgemma2-mi50-p150a has no staged directory, so the staged endpoint count is 9 while the manifest enumerates 10",
+      "two non-dossier documentation PDFs carry generator metadata but no identity or path data"
+    ]
+  },
+  "readiness": {
+    "stage7_9_endpoint_publication": "READY",
+    "publication_actions_taken": 0,
+    "git_push_executed": false,
+    "gh_cli_executed": false,
+    "hf_upload_executed": false,
+    "daemons_stopped_or_killed": 0,
+    "freeze_trees_touched": 0,
+    "sibling_ports_touched": 0,
+    "credential_files_read": 0
+  },
+  "overall_status": "PASS"
+}

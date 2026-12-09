@@ -1,0 +1,98 @@
+SPDX-License-Identifier: Apache-2.0
+Subject: [PATCH] p150 workers: full RELRO + non-exec stack (24/24 ELFs)
+
+Stage 9 remediation.
+
+Finding
+-------
+The ELF64 memory-hardening audit reports 21/24 binaries at FULL RELRO and 3 at
+PARTIAL RELRO. The three are exactly the llvm-20 clang++ p150 workers
+(p150_ernie55_worker, p150_ernie55_cellgemma_worker, p150_cellgemma_worker).
+All 24 are already PIE + NX + 0 RWX; only BIND_NOW is missing on the three.
+
+Root cause
+----------
+The Makefile `p150:` rules delegate linking to p150/build.sh, whose LDFLAGS
+array carries no hardening flags at all. g++ enables BIND_NOW by default on this
+host, which is why the other 21 binaries are FULL; clang++ does not, so the
+three workers stop at PARTIAL.
+
+Fix
+---
+Add -Wl,-z,relro,-z,now -Wl,-z,noexecstack to the link recipe. The flag is
+ plumbed from the Makefile through P150_HARDEN_LDFLAGS so `make p150` is
+self-contained, and build.sh falls back to the same flags when invoked
+directly, so both entry points produce FULL RELRO.
+
+No binary is rebuilt or replaced by this patch; it only changes future builds.
+
+--- a/ernie55-hlut4-20261123/Makefile	2026-12-08 20:42:00.577136313 -0500
++++ b/ernie55-hlut4-20261123/Makefile	2026-12-08 20:42:00.613135419 -0500
+@@ -113,8 +113,11 @@
+ $(BIN)/ernie55_hf_pull: tools/ernie55_hf_pull.cpp src/ernie55_json.hpp | $(BIN)
+ 	$(CXX) $(CXXFLAGS) -Isrc $< -o $@
+ 
++# Stage-9: full RELRO + non-exec stack for the llvm-20 clang++ p150 workers.
++P150_HARDEN_LDFLAGS := -Wl,-z,relro,-z,now -Wl,-z,noexecstack
++
+ p150:
+-	bash p150/build.sh p150_ernie55_worker
++	P150_HARDEN_LDFLAGS="$(P150_HARDEN_LDFLAGS)" bash p150/build.sh p150_ernie55_worker
+ 
+ audit-gfx906: | $(BUILD)
+ 	$(HIPCC) $(HIPFLAGS) -Isrc -Imi50 --cuda-device-only -S mi50/ernie55_hlut4_kernels.hip -o $(BUILD)/ernie55_hlut4_kernels.s
+-- 
+2.39.2
+
+SPDX-License-Identifier: Apache-2.0
+Subject: [PATCH] p150/build.sh: consume P150_HARDEN_LDFLAGS
+
+--- a/ernie55-hlut4-20261123/p150/build.sh	2026-12-08 20:42:00.583136164 -0500
++++ b/ernie55-hlut4-20261123/p150/build.sh	2026-12-08 20:42:00.613135419 -0500
+@@ -49,6 +49,7 @@
+   -L"$TT_TOOL/ttnn.libs" -Wl,-rpath,"$TT_TOOL/ttnn.libs"
+   -L"$HWLOC_LIB"
+   -l:_ttnncpp.so -ltt_metal -ltt_stl -l:libhwloc.so.15 -pthread -lrt
++  ${P150_HARDEN_LDFLAGS:--Wl,-z,relro,-z,now -Wl,-z,noexecstack}
+ )
+ 
+ TARGET="${1:-p150_ernie55_worker}"
+-- 
+2.39.2
+
+SPDX-License-Identifier: Apache-2.0
+Subject: [PATCH] cellgemma Makefile: full RELRO for p150_cellgemma_worker
+
+--- a/cellgemma-e4b-20261201/Makefile	2026-12-08 20:42:00.590135990 -0500
++++ b/cellgemma-e4b-20261201/Makefile	2026-12-08 20:42:00.613135419 -0500
+@@ -125,8 +125,11 @@
+ audit-bf16-triad: $(BIN)/cellgemma_bf16_triad_audit
+ 	./$(BIN)/cellgemma_bf16_triad_audit
+ 
++# Stage-9: full RELRO + non-exec stack for the llvm-20 clang++ p150 workers.
++P150_HARDEN_LDFLAGS := -Wl,-z,relro,-z,now -Wl,-z,noexecstack
++
+ p150:
+-	bash p150/build.sh p150_cellgemma_worker
++	P150_HARDEN_LDFLAGS="$(P150_HARDEN_LDFLAGS)" bash p150/build.sh p150_cellgemma_worker
+ 
+ audit-gfx906: | $(BUILD)
+ 	@echo "[audit-gfx906] Dumping gfx906 ISA for mi50/cg_kernels.hip..."
+-- 
+2.39.2
+
+SPDX-License-Identifier: Apache-2.0
+Subject: [PATCH] cellgemma p150/build.sh: consume P150_HARDEN_LDFLAGS
+
+--- a/cellgemma-e4b-20261201/p150/build.sh	2026-12-08 20:42:00.597135816 -0500
++++ b/cellgemma-e4b-20261201/p150/build.sh	2026-12-08 20:42:00.613135419 -0500
+@@ -50,6 +50,7 @@
+   -L"$TT_TOOL/ttnn.libs" -Wl,-rpath,"$TT_TOOL/ttnn.libs"
+   -L"$HWLOC_LIB"
+   -l:_ttnncpp.so -ltt_metal -ltt_stl -l:libhwloc.so.15 -lz -ldl -lgomp -pthread -lrt
++  ${P150_HARDEN_LDFLAGS:--Wl,-z,relro,-z,now -Wl,-z,noexecstack}
+ )
+ 
+ TARGET="${1:-p150_cellgemma_worker}"
+-- 
+2.39.2
