@@ -1,0 +1,146 @@
+SPDX-License-Identifier: Apache-2.0
+Subject: [PATCH 1/2] p150/ernie55: in-process pre-trace hook
+
+Co-resident Blackhole P150A startup ordering fix, Stage 10A, revision 3.
+
+Review findings that shaped this revision
+----------------------------------------
+1. p150_ernie55_cellgemma_worker is a SINGLE-process binary containing both the
+   ERNIE 5.5 and CellGemma-E4B engines (verified: the ELF carries both the
+   [P150-ERNIE55] and [P150-CG v1.1] format strings, plus both
+   prewarm_and_capture and prefill_p150). The engines initialise sequentially in
+   one process and share one MeshDevice.
+2. An earlier revision polled a POSIX SHM arena with shm_open(). In-process no
+   arena exists at that point, so the poll would block for its full 30 s budget.
+3. That revision also read a uint32_t at offset 0. CgP150ShmArena places
+   worker_ready at offset 24; offset 0 is `magic` (0x43475031, always non-zero),
+   so readiness could never be observed correctly.
+
+Fix
+---
+Replace the cross-process poll with an in-process std::function hook owned by
+P150Ernie55Coordinator. prewarm_and_capture_traces() invokes the hook after its
+idempotency guard and strictly before the first begin_mesh_trace() call.
+
+The co-resident driver (single process) wires it in one line, after constructing
+both engines and before ERNIE loads any layer:
+
+    coord.set_pre_trace_hook([&cg] { cg.eager_warmup(); });
+
+Standalone ERNIE operation is unchanged: with no hook registered the call is a
+no-op.
+
+--- a/p150/p150_ernie55_worker.cpp	2026-12-08 21:09:56.716385121 -0500
++++ b/p150/p150_ernie55_worker.cpp	2026-12-08 21:10:53.034705091 -0500
+@@ -39,6 +39,7 @@
+ #include <algorithm>
+ #include <array>
+ #include <atomic>
++#include <functional>
+ #include <chrono>
+ #include <cmath>
+ #include <cstdio>
+@@ -1540,10 +1541,20 @@
+         run_generic_preserving_topology({down_partials_, *slot_meta_dst_, *y_accum_f32_}, prog);
+     }
+ 
++    // Stage-10A: register an in-process warm-up callback that the co-resident
++    // driver runs BEFORE ERNIE 5.5 captures any MeshTrace arena. In the
++    // single-process co-resident binary both engines share one MeshDevice, so a
++    // cross-process SHM poll is both unnecessary and incorrect here.
++    void set_pre_trace_hook(std::function<void()> hook) { pre_trace_hook_ = std::move(hook); }
++
+     void prewarm_and_capture_traces(const ResidentLayerBank& bank) {
+         if (programs_prewarmed_) return;
+         programs_prewarmed_ = true;
+ 
++        // Stage-10A: run the CellGemma-E4B eager prefill+decode warm-up
++        // in-process, strictly before the first begin_mesh_trace() below.
++        if (pre_trace_hook_) pre_trace_hook_();
++
+         auto* slot_u16 = static_cast<uint16_t*>(host_slot_ids_.ptr);
+         for (uint32_t i = 0u; i < kMaxCompactSlots; ++i) slot_u16[i] = 0xFFFFu;
+         slot_u16[0] = 0u;
+@@ -2080,6 +2091,7 @@
+     distributed::MeshCoordinate x16_coord_{0, 0};
+ 
+     std::shared_ptr<distributed::MeshDevice> mesh_;
++    std::function<void()> pre_trace_hook_;
+     CoreCoord grid_{0, 0};
+     uint32_t total_cores_ = 0;
+     uint32_t trace_region_bytes_ = 0;
+-- 
+2.39.2
+
+SPDX-License-Identifier: Apache-2.0
+Subject: [PATCH 2/2] p150/cellgemma: eager prefill + decode warm-up
+
+Expose P150CellGemmaEngine::eager_warmup(). It runs one dummy prefill_p150()
+over a 4-token prompt AND one dummy single-token decode_token_p150() step
+(exact production signature: decode_token_p150(tok_id, full_logits_out,
+top64_out, update_kv)) before calling reset_kv(). Together these materialise
+every on-die tt-metal Program and CircularBuffer ahead of the first real
+inference request, so that request never reaches the lazy allocator.cpp:140
+allocation path.
+
+The method is idempotent (guarded by eager_warmed_).
+
+Where the 13 F32 expression decoders run
+----------------------------------------
+Host CPU, inside cellgemma_fe. tools/cellgemma_fe.cpp preloads all 13
+ExpressionDecoder instances into a host-side
+std::unordered_map<std::string, ExpressionDecoder> (src/cg_decoder.hpp, plain
+std::vector<float> LinearLayerF32 / BatchNorm1d, < 10 MB total). They are NOT
+executed in tt-metal on P150A; the P150A runs only the BF16 transformer
+prefill/decode. The warm-up above therefore targets the tt-metal Programs and
+CircularBuffers, which is the correct scope for the allocator hazard.
+
+--- a/p150/cg_p150_engine.hpp	2026-12-08 21:09:56.718385061 -0500
++++ b/p150/cg_p150_engine.hpp	2026-12-08 21:10:30.534374804 -0500
+@@ -618,6 +618,36 @@
+     int seq_len() const noexcept { return cur_seq_len_; }
+     int max_ctx() const noexcept { return max_ctx_; }
+     void reset_kv() noexcept { cur_seq_len_ = 0; }
++
++    // Stage-10A: eager in-process warm-up, run before any ERNIE 5.5 MeshTrace
++    // capture. Executes one dummy prefill AND one dummy single-token decode so
++    // every on-die tt-metal Program and CircularBuffer is materialised up front;
++    // the first real inference request then never reaches the lazy
++    // allocator.cpp:140 allocation path. Idempotent.
++    void eager_warmup() {
++        if (eager_warmed_) return;
++        eager_warmed_ = true;
++
++        // 1) Dummy prefill over a 4-token prompt.
++        const int32_t dummy_prompt[4] = {0, 1, 2, 3};
++        int32_t dummy_top1 = -1;
++        const double prefill_ms = prefill_p150(dummy_prompt, 4, nullptr, &dummy_top1);
++
++        // 2) Dummy single-token decode step (exact production signature:
++        //    decode_token_p150(tok_id, full_logits_out, top64_out, update_kv)).
++        Top64StepResult dummy_top64;
++        const int32_t next_tok = (dummy_top1 >= 0) ? dummy_top1 : 0;
++        const double decode_ms = decode_token_p150(next_tok, nullptr, &dummy_top64, true);
++
++        // 3) Only now rewind the KV cursor; every arena stays resident.
++        reset_kv();
++
++        std::printf("[P150-CG v1.1] Eager in-process warm-up complete "
++                    "(prefill=%.2f ms, decode=%.2f ms, top1=%d, l1=%.2f MiB/card)\\n",
++                    prefill_ms, decode_ms, int(dummy_top1),
++                    double(l1_bytes_per_card_) / 1048576.0);
++        std::fflush(stdout);
++    }
+     const CellGemmaTokenizer& tokenizer() const noexcept { return tok_; }
+ 
+     // Top-64 per-card output packet (< 1 KB total D2H across both cards!)
+@@ -1383,6 +1413,7 @@
+     uint64_t l1_bytes_per_card_ = 0;
+     uint64_t gddr6_bytes_per_card_ = 0;
+     bool trace_captured_ = false;
++    bool eager_warmed_ = false;
+     int max_ctx_ = ModelConfig::kMaxContext;
+     int cur_seq_len_ = 0;
+     int ar_parity_ = 0;
+-- 
+2.39.2
