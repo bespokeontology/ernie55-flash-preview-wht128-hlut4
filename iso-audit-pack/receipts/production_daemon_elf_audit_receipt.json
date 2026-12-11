@@ -1,0 +1,70 @@
+{
+  "schema": "bespoke-ontology.iso-technical-evidence.v1",
+  "controls_verified": [
+    "ISO/IEC 27001:2022 A.8.12",
+    "ISO/IEC 27001:2022 A.8.24",
+    "ISO/IEC 27001:2022 A.8.28",
+    "ISO/IEC 42001:2023 A.4.4",
+    "ISO/IEC 42001:2023 A.7.5",
+    "IEC 62304 Clause 5.1.7 Minimal-SOUP",
+    "NIST FIPS 205 Hash-Tree Manifest Integrity"
+  ],
+  "nist_fips_180_4_kat_pass": true,
+  "stateless_hash_tree_slhdsa_kat_pass": true,
+  "slhdsa_merkle_root": "14b404cac2ada4fbfd4992374bb002a16f0422edba8c4ea463f7ea0298d2bbf5",
+  "negative_contraband_elf_test_pass": true,
+  "openssh_pqc_99_pq_only": {
+    "file_found": true,
+    "kex_sntrup761_mlkem768_exact": true,
+    "ciphers_chacha20_aes256gcm_exact": true,
+    "macs_hmac_sha512_etm_exact": true,
+    "hostkeys_ed25519_exact": true,
+    "warn_weak_crypto_yes": true,
+    "overall_pass": true
+  },
+  "audited_elf64_binaries": [
+    {
+      "name": "ernie55_fe",
+      "arch": "x86_64",
+      "bytes": 2981832,
+      "sha256": "45055bd0d2b1b6ac861a79aa8f560fbb451bd1cb39b1220796d7787aeeece84a",
+      "sha512": "d355185c7d2830827cc387919dc104e12771dcada66bb7c2131283e3a6c706244005e49eb63ba95c6665a50809c8b1ac4a5cb414773b1d16e174680ab9e0802f",
+      "dt_needed_count": 8,
+      "dt_needed": ["libamdhip64.so.5", "librocblas.so.3", "libpcre2-8.so.0", "libstdc++.so.6", "libm.so.6", "libgomp.so.1", "libgcc_s.so.1", "libc.so.6"],
+      "undefined_dynsym_count": 245,
+      "forbidden_libs_count": 0,
+      "unmapped_soup_libs_count": 0,
+      "forbidden_symbols_count": 0,
+      "zero_egress_pass": true
+    },
+    {
+      "name": "p150_ernie55_worker",
+      "arch": "x86_64",
+      "bytes": 410520,
+      "sha256": "1ae6fbe25a20edc8a85629d9b6598cdc46f627ee51b4a352e654daf2bbb9847a",
+      "sha512": "f72af38804209d0fe72a9e6db3e8250050cdcd41a3d9f8835179e7b9d64613cd473b06eebb3a5605538dd3bf6c9de5c5ebb896f2a14a9812a032eafa65ca815f",
+      "dt_needed_count": 8,
+      "dt_needed": ["_ttnncpp.so", "libtt_metal.so", "libtt_stl.so", "libhwloc.so.15", "libstdc++.so.6", "libm.so.6", "libgcc_s.so.1", "libc.so.6"],
+      "undefined_dynsym_count": 183,
+      "forbidden_libs_count": 0,
+      "unmapped_soup_libs_count": 0,
+      "forbidden_symbols_count": 0,
+      "zero_egress_pass": true
+    },
+    {
+      "name": "p150_ernie55_cellgemma_worker",
+      "arch": "x86_64",
+      "bytes": 740144,
+      "sha256": "b2f73758ea44d22200ac6887cd848d5c11c6d5d88b1bb2ebd7f1d8b9f1aee51c",
+      "sha512": "161a3a48c7ecdc825b8e9167a9ca0ca0538255d3f29862084283eb14b2086c06e935ff088b356dfc3592926573cd7a8cb124aba47b81bd6e8548a3ea7ba6d9a6",
+      "dt_needed_count": 8,
+      "dt_needed": ["_ttnncpp.so", "libtt_metal.so", "libtt_stl.so", "libhwloc.so.15", "libstdc++.so.6", "libm.so.6", "libgcc_s.so.1", "libc.so.6"],
+      "undefined_dynsym_count": 228,
+      "forbidden_libs_count": 0,
+      "unmapped_soup_libs_count": 0,
+      "forbidden_symbols_count": 0,
+      "zero_egress_pass": true
+    }
+  ],
+  "overall_status": "PASS"
+}
