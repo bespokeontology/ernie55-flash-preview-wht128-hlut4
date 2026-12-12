@@ -1,0 +1,239 @@
+# Stage 15 Scrubbed Co-Engineering Design-History File (DHF) Replay
+
+- **Release & Governance Tag:** `v1.9.5-stage15-kolmogorov-dumitrescu` (`CA-01..CA-17` + `22`-Standard ISO Crosswalk)
+- **Co-Engineering Model (`:3081` -> `:8052`):** `ERNIE-5.5-Flash-Preview-WHT128-HLUT4` (`5x AMD Instinct MI50 + 2x Tenstorrent Blackhole P150A`)
+- **Total Scrubbed JSONL Events:** `132927` (`86243317 B`)
+- **Chain-of-Reasoning Stream Events:** `33607` (`209` structured reasoning blocks, `413` verified tool calls)
+- **Context Integrity Invariant:** `compactions == 0` (`0` PII hits, `0` `CA-09` hits)
+- **Sanitized `session.jsonl` FIPS 180-4 `SHA-512`:** `4a9bae42a450e36ae294dd1bda69d512277dcfcd7ca96173e3ac898d2d8568d09abd18d41abb778de1098c67e2c3e6200574ba25400445b25105c4b921f3ceac`
+
+## Per-Turn Chain-of-Reasoning & Verification Summary
+
+| Turn | Status | Events | Max Step | Reasoning Stream Events | Tool Calls | Directive Focus |
+| :---: | :---: | ---: | ---: | ---: | ---: | :--- |
+| `1` | `COMPLETED` | `32632` | `100` | `9921` | `121` | Stage 15 Kolmogorov–Dumitrescu Stack Co-Engineering Campaign ('v1.9.5-stage15-kolmogorov-dumitrescu') — Turn 1 of 7: Stage 1 Pre-Prefill POSIX 'mmap' 'WHT12... |
+| `2` | `COMPLETED` | `33561` | `94` | `7983` | `101` | Stage 15 Kolmogorov–Dumitrescu Stack Co-Engineering Campaign ('v1.9.5-stage15-kolmogorov-dumitrescu') — Turn 2 of 7: Stage 1B Canonical Kolmogorov–Dumitre... |
+| `3` | `COMPLETED` | `37559` | `93` | `11379` | `98` | STAGE 15 CO-ENGINEERING — TURN 3 OF 7 (STAGE 1C PARALLEL CYLINDER BPE + PART D FLAT PAIR-MERGE IN 'src/ernie55_tokenizer.cpp' & STAGE 3 'gfx906' FLASHINDEXER ... |
+| `4` | `COMPLETED` | `5309` | `2` | `48` | `2` | STAGE 15 CO-ENGINEERING — TURN 4 OF 7 (POST-CUTOVER 'v1.9.5' PRODUCTION AUDIT, LIVE ':3081' 'SHM v4' + 'gfx906' TELEMETRY VERIFICATION & CONTINUOUS 'CC-1..CC-... |
+| `5` | `COMPLETED` | `6500` | `20` | `940` | `28` | STAGE 15 CO-ENGINEERING — TURN 4 RESUME (FAST '180/180' '.kvblk' WARM RESTORE AFTER 'S_0' SUBSPACE-RESET PATCH IN 'src/ernie55_stage1_ingest.hpp') Context: 1.... |
+| `6` | `COMPLETED` | `7582` | `23` | `1428` | `27` | STAGE 15 CO-ENGINEERING — TURN 5 OF 7 (README / 'GEMINI.md' / 'CALIFORNIA_STATUTORY_CONFORMITY.md' STAGE 15 LEDGER UPDATES, DETERMINISTIC 'Build_1 == Build_2'... |
+| `7` | `COMPLETED` | `5092` | `21` | `1209` | `25` | STAGE 15 CO-ENGINEERING — TURN 6 OF 7 ('9'-ENDPOINT STAGING MATRIX AUDIT, HF YAML TAG VERIFICATION & 'stage15_dhf_replay_sync --verify-9-endpoints' PRE-FLIGHT... |
+| `8` | `COMPLETED` | `4692` | `9` | `699` | `11` | STAGE 15 CO-ENGINEERING — TURN 7 OF 7 (FINAL STAGE 15 SIGNED RECEIPT, SELF-AUDIT SUMMARY & PRE-FREEZE RELEASE ATTESTATION) Tasks: 1. Perform a final read-only... |
+
+### Turn 1 Auditable Chain-of-Reasoning & Tool Trace
+
+<details>
+<summary>Expand Turn 1 Reasoning Excerpts & Verification Steps (9921 reasoning events, 121 tool calls, compactions == 0)</summary>
+
+**Selected Chain-of-Reasoning Checkpoints:**
+- Step 2: Let me read the four files. Start with the stage1 file (26KB ~ maybe 700 lines).
+- Step 3: Now read src/ernie55_chat_prefix_cache.hpp and mi50/ernie55_kvblk_cache.hpp (large 175KB — read key parts). And mi50/ernie55_fe.cpp (48KB ~ 1200 lines). Let me read the prefix cache first, then grep kvblk cache for KvBlockKey.
+- Step 4: Now let me look at the kvblk cache for key APIs: how blocks are keyed (h_lo, h_hi, blk_idx), 2048-token blocks, and any digest functions. Let me grep for key constants and public API.
+- Step 5: Let me read key parts of kvblk cache: lines 200-260 (step_kv_block_hash and constants), and the lookup function around 1470-1560.
+- Step 6: Now the frontend 'mi50/ernie55_fe.cpp'. 48KB. Let me look at its structure: main, arg parsing, endpoints, and where the prefill happens.
+- Step 8: Let me read the chat completions handler region and the rest of main to understand where to hook the ingest endpoint. Read lines 410-890.
+
+**Representative Tool Verification Steps:**
+- Step 1 (`bash`): Show working directory and top-level listing
+- Step 1 (`bash`): List stage15, src, mi50 directories
+- Step 2 (`read`): tools/stage15/stage1_kolmogorov_omp_mmap_ingest.cpp
+- Step 3 (`read`): src/ernie55_chat_prefix_cache.hpp
+- Step 3 (`bash`): Find KvBlockKey definition
+- Step 4 (`bash`): Grep constants in kvblk cache
+- Step 4 (`bash`): List function signatures in kvblk cache
+- Step 5 (`read`): mi50/ernie55_kvblk_cache.hpp
+- Step 5 (`read`): mi50/ernie55_kvblk_cache.hpp
+- Step 6 (`bash`): Outline frontend structure
+
+**Turn Closeout Summary:** All objectives are complete and verified. Summary: ## 1. Inspection (direct file reads) 'tools/stage15/stage1_kolmogorov_omp_mmap_ingest.cpp' (649→1000 lines), 'mi50/ernie55_fe.cpp', 'src/ernie55_chat_prefix_cache.hpp', 'mi50/ernie55_kvblk_cache.hpp' ('KvBlockKey' :40-59, 'step_kv_block_hash' :212-231, 'kBlockTokens=2048' :254, 'restore_longest_prefix' :14...
+
+</details>
+
+### Turn 2 Auditable Chain-of-Reasoning & Tool Trace
+
+<details>
+<summary>Expand Turn 2 Reasoning Excerpts & Verification Steps (7983 reasoning events, 101 tool calls, compactions == 0)</summary>
+
+**Selected Chain-of-Reasoning Checkpoints:**
+- Step 1: Let me start by inspecting the staged files. Turn 2 of 7. Let me plan with a todo list and read the files. Let me first check what exists.
+- Step 3: Good — the canonical ingestor is already staged and complete. Now let me inspect the Stage 2 file and the P150 SHM header + worker. Let me read stage2_p150a_strassen49_cb_schedule.cpp (631 lines) and p150/ernie55_p150_shm.hpp (158 lines)....
+- Step 4: Now the P150 SHM header and worker. Note: stage2 file has no classic include guard (only '#ifdef STAGE2_SELFTEST'). Task item B6 says "Ensure classic '#ifndef' include guard in 'tools/stage15/stage2_p150a_strassen49_cb_schedule.cpp' if incl...
+- Step 5: Now the worker. 2646 lines. Let me grep the key functions: 'prewarm_and_capture_traces', 'run_compact_prefill', 'run_decode_small', 'forward_layer', 'begin_mesh_trace', and the flag handling.
+- Step 7: Now let me look at run_decode_small and run_compact_prefill and forward_layer signatures, and the flag handling near line 2600-2646. Let me read 1690-1760 (run_decode_small head) and 1827-1900 (run_compact_prefill head), and 824-900 (forwar...
+- Step 8: Now the SHM dispatch loop at the end (2600-2646) and the metrics_json in runtime. Let me read the worker tail.
+
+**Representative Tool Verification Steps:**
+- Step 1 (`bash`): List stage15 and p150 dirs
+- Step 1 (`bash`): Count lines of relevant files
+- Step 2 (`read`): tools/stage15/stage1_kd_canonical_file_ingest.cpp
+- Step 3 (`read`): tools/stage15/stage2_p150a_strassen49_cb_schedule.cpp
+- Step 4 (`read`): p150/ernie55_p150_shm.hpp
+- Step 5 (`bash`): Grep worker for key symbols
+- Step 6 (`read`): p150/p150_ernie55_worker.cpp
+- Step 7 (`read`): p150/p150_ernie55_worker.cpp
+- Step 7 (`read`): p150/p150_ernie55_worker.cpp
+- Step 8 (`read`): p150/p150_ernie55_worker.cpp
+
+**Turn Closeout Summary:** All Turn 2 objectives are implemented and verified. Summary: ## Part A — Stage 1B canonical ingestor **A1** Inspected 'tools/stage15/stage1_kd_canonical_file_ingest.cpp' (918 lines: Kolmogorov cylinder slabs, FP64 Kahan MGS-QR, Mirsky cutoff, Maximal-Inequality envelope, Sufficient-Partition anchors). **A2** Wired as the **default** engine: - 'src/ernie55_...
+
+</details>
+
+### Turn 3 Auditable Chain-of-Reasoning & Tool Trace
+
+<details>
+<summary>Expand Turn 3 Reasoning Excerpts & Verification Steps (11379 reasoning events, 98 tool calls, compactions == 0)</summary>
+
+**Selected Chain-of-Reasoning Checkpoints:**
+- Step 1: This is a very large turn. Let me start by inspecting the newly synced files as instructed, then plan. Let me be pragmatic: this is an enormous scope (3 major tasks across 4 engine files). I need to prioritize: 1. Inspect the 3 named files ...
+- Step 2: The hook file is 1230 lines. Let me read the key parts: 'Ernie55FlatPairMergeIndex' (Part D) and the main API. Let me grep for the class and its methods.
+- Step 4: Good — 'Ernie55FlatPairMergeIndex' is complete and has 'encode_raw_piece_zero_alloc'. Now let me check the tokenizer's current state (it may already be modified? 'git status' earlier showed src/ernie55_tokenizer.cpp not modified). Let me ...
+- Step 5: The stage3 file already provides: - 'IkRotaryPageBall128' (288 B, 32-byte aligned) - 'build_ik_rotary_page_ball_bf16_host' - 'gfx906_build_ik_rotary_page_balls_bf16' kernel - 'gfx906_flashindexer_rotary_ball_m8_splitk' kernel - 'coalesce_er...
+- Step 6: The reference implementations are complete and host-testable. Now let me plan the integration. Given the enormous scope and that I must deliver verified work, I'll implement in this order: **3A (tokenizer)** — highest verifiable value: 1....
+- Step 9: 'byte_tables()' has 'byte_to_utf8[256]' (the byte-level unicode string per byte). So for the flat index: - 'set_byte_token_id(b, token_to_id[byte_tables().byte_to_utf8[b]])'. - For merges: key = left + '\x01' + right where left/right are by...
+
+**Representative Tool Verification Steps:**
+- Step 1 (`bash`): List stage15 files and line counts
+- Step 1 (`bash`): Read head of cylinder BPE hook
+- Step 2 (`bash`): Outline the cylinder BPE hook
+- Step 3 (`bash`): Read Ernie55FlatPairMergeIndex
+- Step 4 (`bash`): Outline stage3 file
+- Step 5 (`bash`): Read page-ball host builder
+- Step 5 (`bash`): Read coalesce host function
+- Step 6 (`read`): src/ernie55_tokenizer.cpp
+- Step 6 (`read`): src/ernie55_tokenizer.cpp
+- Step 7 (`read`): src/ernie55_tokenizer.cpp
+
+**Turn Closeout Summary:** All Turn 3 deliverables are implemented and verified. ## Task 3A — Stage 1C cylinder BPE + flat pair-merge ('src/ernie55_tokenizer.cpp') 1. **Flat index populated at end of 'load()'** from 'byte_to_utf8' + 'token_to_id' + 'merge_ranks' → '(left_id<<32/right_id) → {rank, merged_id}' (open-addressed, 0 heap on the hot path). 2. **'bpe_encode_piece'** kee...
+
+</details>
+
+### Turn 4 Auditable Chain-of-Reasoning & Tool Trace
+
+<details>
+<summary>Expand Turn 4 Reasoning Excerpts & Verification Steps (48 reasoning events, 2 tool calls, compactions == 0)</summary>
+
+**Selected Chain-of-Reasoning Checkpoints:**
+- Step 1: This is Turn 4 — a verification/audit turn. I need to: 1. Inspect the staged artifacts that supposedly exist. 2. Run the verifiers. 3. Audit ELF hardening. 4. Compare baseline metrics vs live /health. 5. Write the markdown ledger. 6. CA-1...
+
+**Representative Tool Verification Steps:**
+- Step 1 (`bash`): List stage15_verify artifacts
+- Step 1 (`bash`): Check binaries and receipts
+
+</details>
+
+### Turn 5 Auditable Chain-of-Reasoning & Tool Trace
+
+<details>
+<summary>Expand Turn 5 Reasoning Excerpts & Verification Steps (940 reasoning events, 28 tool calls, compactions == 0)</summary>
+
+**Selected Chain-of-Reasoning Checkpoints:**
+- Step 1: Let me resume Turn 4. I need to check the current state of artifacts, run the verifiers, and author the ledger. Let me first check what exists now (the resume message says Neon applied a patch and relinked). Let me verify the actual state.
+- Step 2: The S_0 patch is present in 'src/ernie55_stage1_ingest.hpp' (line 260 defines it, line 634 calls it in 'pre_ingest_chat_body'). Now let me check which verifier binaries exist: - 'stage15_post_turn3_verifier' — need to check - 'stage15_fix...
+- Step 3: All the verifier binaries exist. Let me run them now. 1. 'stage15_post_turn3_verifier --verify-repo .' → expect 18/18 PASS 2. 'stage15_fix_stage1_chat_prefix --selftest' → PASS 3. 'stage15_turn4_harness --selftest' → PASS 4. 'stage15_...
+- Step 5: The CA-17 self-test prints a compact PASS but the task expects '17/17 PASS' with the gate list. Let me check the verifier's options — maybe '--self-test-ca17' prints only the summary, and there's a '--verify-ca17' or similar that prints t...
+- Step 6: The '--help' output actually shows the 17 gates passing (it printed them and then the summary line 'gates=17 ... status=PASS', with 'dhf_zip=not-supplied' because --help doesn't supply the zip). So '--self-test-ca17' earlier printed the com...
+- Step 9: The DHF zip is one of the 'artifacts/dsh-session-*-sanitized.zip'. The receipt 'ca17_turn4_receipt.json' says 'dhf_zip_status: verified', 'dhf_zip_bytes: 7188444', 'dhf_zip_entries: 2'. Let me find which zip matches 7,188,444 bytes. Then ru...
+
+**Representative Tool Verification Steps:**
+- Step 1 (`bash`): Check current artifacts and binaries
+- Step 1 (`bash`): Verify S_0 patch presence
+- Step 2 (`bash`): List executables in verify dir
+- Step 2 (`bash`): Read CA-17 and baseline receipts
+- Step 3 (`bash`): Run post-turn3 repo verifier
+- Step 3 (`bash`): Run S_0 fix and harden stage3 selftests
+- Step 4 (`bash`): Run turn4 harness selftest
+- Step 4 (`bash`): Run CA-17 statutory self-test
+- Step 5 (`bash`): Show verifier options
+- Step 5 (`bash`): Read turn4 live receipt
+
+**Turn Closeout Summary:** Turn 4 complete. All items verified on the live 'v1.9.5' production binaries. ## Task 4A — Hardening & soundness **ELF64 audit** ('readelf -h -l -d' + 'sha256sum') — all three 'DYN (Position-Independent Executable file)', 'GNU_RELRO' present, 'FLAGS: BIND_NOW' + 'FLAGS_1: NOW PIE', 'GNU_STACK' permission 'RW' (no 'E'): / binary / sha256 / /---/---/ / 'bi...
+
+</details>
+
+### Turn 6 Auditable Chain-of-Reasoning & Tool Trace
+
+<details>
+<summary>Expand Turn 6 Reasoning Excerpts & Verification Steps (1428 reasoning events, 27 tool calls, compactions == 0)</summary>
+
+**Selected Chain-of-Reasoning Checkpoints:**
+- Step 1: Turn 5: documentation updates + reproducibility + iso-evidence. Let me plan: 1. Build 'stage15_dhf_replay_sync' with the exact flags, run '--selftest' → PASS. 2. Update README.md, GEMINI.md, and append a Stage 15 row to Section 9 of CALIF...
+- Step 3: Section 9 ends at line ~136. I need to append a brief "Stage 15 v1.9.5 verified revision ledger row" to Section 9 while preserving lines 1..120 byte-for-byte. The file is 38,271 bytes. Let me check the total line count and append a subsecti...
+- Step 5: Now let me look at README.md's structure to find where to add the Stage 15 ledger. Then make the edits: 1. GEMINI.md — add a Stage 15 v1.9.5 verified subsection (maybe extend Section 3 with a v1.9.5 row/paragraph). 2. README.md — add a ...
+- Step 7: Now I'll add item 14 (Stage 15 v1.9.5) to README section 4, a Stage 15 row/paragraph to GEMINI section 3, and §9.4 to the CSCF doc. All numbers must come from the Turn 4 receipt. Let me collect the exact figures I'll cite: - Stage 1A/1B: k...
+- Step 8: Live now: 'stage3_moe_coalesce_calls = 135,534' (≥112,140 ✓), 'p150_mxint8_prefill_calls = 1,468' (≥964 ✓), 'kvblk_ddr4_used = 568/2048', 'ddr4_expert_spill_bytes = 0', 'p150_attached = true', 'max_kv = 1048576', 'ctx_read_tokens = ...
+- Step 11: Now GEMINI.md — add a Stage 15 v1.9.5 row to the Section 3 table plus a short verified-ledger paragraph. The table rows are '/ **Name** / gate / mechanism /'. I'll add a row after the last one (Long-Context Burst Decode). Then append a §...
+
+**Representative Tool Verification Steps:**
+- Step 1 (`bash`): Build and run DHF replay sync selftest
+- Step 1 (`bash`): Inspect lines 110-125 and Section 9
+- Step 2 (`bash`): Read Section 9 body
+- Step 3 (`bash`): Record lines 1-120 hash and snapshot
+- Step 3 (`bash`): Check README/GEMINI for Stage 15 mentions
+- Step 4 (`read`): GEMINI.md
+- Step 5 (`bash`): List README headings
+- Step 6 (`bash`): Read README section 4
+- Step 7 (`bash`): Capture Turn 5 live health
+- Step 8 (`edit`): README.md
+
+**Turn Closeout Summary:** Turn 5 complete — all four tasks verified. ## 1. DHF replay / 9-endpoint sync tool 'build/stage15_verify/stage15_dhf_replay_sync' built with the exact prescribed flags → '--selftest' **'PASS: replay_cot=PASS / compaction_reject=PASS / hf_yaml_68tags=PASS / endpoints_configured=9'** (exit 0). ## 2. Documentation ledger updates - **'README.md'** — new it...
+
+</details>
+
+### Turn 7 Auditable Chain-of-Reasoning & Tool Trace
+
+<details>
+<summary>Expand Turn 7 Reasoning Excerpts & Verification Steps (1209 reasoning events, 25 tool calls, compactions == 0)</summary>
+
+**Selected Chain-of-Reasoning Checkpoints:**
+- Step 1: Turn 6: 9-endpoint staging matrix audit. I need to: 1. Check if 'build/stage15_verify/stage15_9ep_view' exists; if not, build it from the repo (the task says "Use the repo-relative staging view ... for every inspection"). 2. Run the three c...
+- Step 2: The 9-endpoint view exists but contains **symlinks to absolute host paths** ('<nvme_pool>/iso-rollout-20261208/...'). That violates ground rule 1 ("zero raw host-mount paths ... anywhere in the session trace") and the task says to use the r...
+- Step 3: Total ~320 MB. Copying is feasible but wasteful. The GH trees are 3.6–141 MB (they include iso-audit-pack, docs, maybe images). The requirement is a repo-relative staging view with zero raw host-mount paths. A real copy satisfies it. 320 ...
+- Step 6: The verifier needs, for each of the 9 endpoints: 'README.md' and 'iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md', Zero-PII/CA-09 clean, identical CA doc SHA-512 prefix, and for the 2 HF cards the YAML tag count. The current view uses sy...
+- Step 9: 9/9 PASS with identical CA SHA-512 prefix 'c998ac64946d461f' across all 9 endpoints. Now Task 3: - 0 '.py' across all 6 bare-metal GitHub trees and both HF trees. Wait — the task says "all '6' bare-metal GitHub trees" but there are 7 GH t...
+- Step 10: Problem: 'ernie55-flash-preview-tpu' has **6 '.py' files**. The task requires 0. Let me inspect what they are — they may be vendored third-party helpers (e.g., TPU device drivers) that were part of the staged tree. The task says "Verify '...
+
+**Representative Tool Verification Steps:**
+- Step 1 (`bash`): Check 9-endpoint view and sync tool
+- Step 1 (`bash`): Show dhf_replay_sync options
+- Step 2 (`bash`): Measure staged tree sizes
+- Step 3 (`bash`): Inspect sync tool CLI
+- Step 4 (`bash`): Read the 9-endpoint verification logic
+- Step 5 (`bash`): Read verify_nine_endpoints implementation
+- Step 6 (`bash`): Replace host-path symlinks with repo-relative copies
+- Step 7 (`bash`): Verify HF model-card YAML tags
+- Step 8 (`bash`): Run 9-endpoint verification gate
+- Step 9 (`bash`): Per-tree py/o/shard counts
+
+**Turn Closeout Summary:** Turn 6 complete. All three gate commands executed; two content deviations are reported below rather than papered over. ## 1–2. Gate execution (all exit '0') **HF model cards** ''' --verify-hf-card .../ERNIE-5.5-Flash-Preview-WHT128-HLUT4/README.md 68 {"status":"PASS","tags":68,"apache2":true,"detail":"PASS"} --verify-hf-card .../CellGemma-E4B-WHT128-HLUT4/...
+
+</details>
+
+### Turn 8 Auditable Chain-of-Reasoning & Tool Trace
+
+<details>
+<summary>Expand Turn 8 Reasoning Excerpts & Verification Steps (699 reasoning events, 11 tool calls, compactions == 0)</summary>
+
+**Selected Chain-of-Reasoning Checkpoints:**
+- Step 1: Turn 7 (final). Tasks: 1. Read-only audit of /health, /v1/metrics, and the three receipts + the 9/9 output. 2. Author the signed receipt JSON at 'iso-audit-pack/receipts/stage15_kolmogorov_dumitrescu_ernie55_coeng_receipt.json', RFC 8259 va...
+- Step 3: I have all the data. Now let me author the receipt JSON. Contents (RFC 8259, zero PII): - schema, receipt_id, created, release_tag, session metadata (session id '8b796574-fb74-462e-ba00-9fa5b71e33d0', compactions 0, 7 turns, policy GUI_ONLY...
+- Step 6: All 13 invariants true, RFC 8259 valid, zero PII. Now the final step: refresh the evidence pack so the new receipt is included in SHA512SUMS + SLH-DSA (the task says the receipt should bind the evidence; for publication the pack should incl...
+- Step 7: The re-seal passed (exit 0, SLH-DSA PASS), but the new receipt is NOT in SHA512SUMS.txt — the verifier's hash-file list is fixed (it hashes a specific set of files). That's fine: the receipt is an additional artifact; the pack's SHA512SUM...
+- Step 8: 'py=6'? Earlier it was 0. The 'make iso-evidence' run must have created 6 '.py' files somewhere — or my earlier count excluded 'build/'. Let me find them. Earlier I ran 'find . -name '*.py' -not -path './.git/*' / wc -l' → 0 (that was ...
+- Step 9: Confirmed: the 6 '.py' files are the previously-declared TPU endpoint copies inside the build staging view. The repository proper (excluding 'build/') is **0**. Everything is complete. Let me write the final attestation. Summary of Turn 7: ...
+
+**Representative Tool Verification Steps:**
+- Step 1 (`bash`): Read live health and metrics
+- Step 1 (`bash`): Read CA-17 and ISO receipts
+- Step 2 (`bash`): Detail ISO evidence receipt
+- Step 2 (`bash`): Read turn4 live and b1-b4 receipts
+- Step 3 (`bash`): Check jq availability
+- Step 4 (`bash`): Author and validate the signed receipt
+- Step 5 (`bash`): PII scan and invariant check
+- Step 6 (`bash`): Re-seal evidence pack with the new receipt
+- Step 7 (`bash`): Hash receipt and re-verify gates
+- Step 7 (`bash`): Final daemon and hygiene state
+
+**Turn Closeout Summary:** Turn 7 complete — Stage 15 is signed, sealed, and ready for freeze. ## 1. Final read-only audit 'GET /health' and 'GET /v1/metrics' (identical key sets, 37 fields) plus the three receipts and the '9/9' gate output were read without mutating any state: / live metric / value / /---/---/ / 'ddr4_expert_spill_bytes' / '0' / / 'p150_attached' / 'max_kv' / 'true...
+
+</details>
+

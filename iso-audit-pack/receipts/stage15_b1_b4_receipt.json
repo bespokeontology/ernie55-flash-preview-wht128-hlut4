@@ -1,0 +1,50 @@
+{
+  "schema": "bespoke-ontology.stage15-b1-b4-receipt.v1",
+  "release_tag": "v1.9.5-stage15-kolmogorov-dumitrescu",
+  "execution_policy": "GUI_ONLY_3081_NO_HEADLESS_BENCH",
+  "b1_mmap_ingest_kd_canonical": {
+    "src/ernie55_tokenizer.cpp": {"status":"ok","mode":"kd_canonical","delta":0.2800000011920929,"telemetry":{"engine":"kd_canonical","eps_mirsky":0.62,"maximal_envelope":1.35,"input_bytes":96799,"output_bytes":67612,"prune_pct":30.152170993502,"slabs_probed":6,"kvblk_slab_hits":0,"lines_dropped_l0":54,"snap_newline":69,"snap_utf8":0,"elapsed_ms":4.917455,"scan_mb_s":18.77286526339511,"utf8_valid":true,"windows_total":65,"windows_retained":0,"windows_ball_dropped":0,"windows_omp_dropped":0,"max_realized_delta":0.0,"delta":0.2800000011920929,"windows_verbatim_rank":46,"windows_verbatim_maximal":0,"windows_skeleton_folded":19,"anchor_lines_preserved":125,"numerical_rank_r":46,"subspace_cond_kappa2":1.000000000000001,"qr_orthogonality_backward_err":1.889617141606214e-16,"glivenko_mean_abs_innovation":0.653489039374939,"maximal_partial_sum_sup":0.8975061858329797,"maximal_envelope_bound":1.35,"max_folded_residual":0.6152062458535595,"requests":1,"cum_input_bytes":0,"cum_output_bytes":0,"cum_slab_hits":0,"cum_lines_dropped":0}},
+    "mi50/ernie55_core_kernels.hip": {"status":"ok","mode":"kd_canonical","delta":0.2800000011920929,"telemetry":{"engine":"kd_canonical","eps_mirsky":0.62,"maximal_envelope":1.35,"input_bytes":570796,"output_bytes":265934,"prune_pct":53.40997484215026,"slabs_probed":35,"kvblk_slab_hits":0,"lines_dropped_l0":817,"snap_newline":415,"snap_utf8":0,"elapsed_ms":32.126773,"scan_mb_s":16.94392042137011,"utf8_valid":true,"windows_total":382,"windows_retained":0,"windows_ball_dropped":0,"windows_omp_dropped":0,"max_realized_delta":0.0,"delta":0.2800000011920929,"windows_verbatim_rank":187,"windows_verbatim_maximal":9,"windows_skeleton_folded":186,"anchor_lines_preserved":513,"numerical_rank_r":48,"subspace_cond_kappa2":1.000000000000001,"qr_orthogonality_backward_err":1.928807749937325e-16,"glivenko_mean_abs_innovation":0.6149023609154705,"maximal_partial_sum_sup":1.340460487470796,"maximal_envelope_bound":1.35,"max_folded_residual":0.6188868271354205,"requests":2,"cum_input_bytes":0,"cum_output_bytes":0,"cum_slab_hits":0,"cum_lines_dropped":0}},
+    "mi50/ernie55_runtime.cpp": {"status":"ok","mode":"kd_canonical","delta":0.2800000011920929,"telemetry":{"engine":"kd_canonical","eps_mirsky":0.62,"maximal_envelope":1.35,"input_bytes":752944,"output_bytes":600355,"prune_pct":20.26565056631038,"slabs_probed":46,"kvblk_slab_hits":0,"lines_dropped_l0":1398,"snap_newline":546,"snap_utf8":0,"elapsed_ms":38.725995,"scan_mb_s":18.54215377790003,"utf8_valid":true,"windows_total":502,"windows_retained":0,"windows_ball_dropped":0,"windows_omp_dropped":0,"max_realized_delta":0.0,"delta":0.2800000011920929,"windows_verbatim_rank":452,"windows_verbatim_maximal":0,"windows_skeleton_folded":50,"anchor_lines_preserved":215,"numerical_rank_r":48,"subspace_cond_kappa2":1.000000000000001,"qr_orthogonality_backward_err":1.928807749937325e-16,"glivenko_mean_abs_innovation":0.7085189169194469,"maximal_partial_sum_sup":0.7673323898140579,"maximal_envelope_bound":1.35,"max_folded_residual":0.6175995489985978,"requests":3,"cum_input_bytes":0,"cum_output_bytes":0,"cum_slab_hits":0,"cum_lines_dropped":0}},
+    "build/stage15_verify/cluster_expr.tsv": {"status":"ok","mode":"kd_canonical","delta":0.2800000011920929,"telemetry":{"engine":"kd_canonical","eps_mirsky":0.62,"maximal_envelope":1.35,"input_bytes":371256,"output_bytes":48766,"prune_pct":86.86458939384146,"slabs_probed":23,"kvblk_slab_hits":0,"lines_dropped_l0":0,"snap_newline":270,"snap_utf8":0,"elapsed_ms":23.218676,"scan_mb_s":15.24881573831853,"utf8_valid":true,"windows_total":249,"windows_retained":0,"windows_ball_dropped":0,"windows_omp_dropped":0,"max_realized_delta":0.0,"delta":0.2800000011920929,"windows_verbatim_rank":0,"windows_verbatim_maximal":23,"windows_skeleton_folded":226,"anchor_lines_preserved":1,"numerical_rank_r":48,"subspace_cond_kappa2":1.000000000000001,"qr_orthogonality_backward_err":1.928807749937325e-16,"glivenko_mean_abs_innovation":0.4860184671339071,"maximal_partial_sum_sup":1.213364429954419,"maximal_envelope_bound":1.35,"max_folded_residual":0.4993600676802077,"requests":4,"cum_input_bytes":0,"cum_output_bytes":0,"cum_slab_hits":0,"cum_lines_dropped":0}}
+  },
+  "b1_mmap_ingest_lam_static_baseline": {
+    "mi50/ernie55_runtime.cpp": {"status":"ok","mode":"lam_static","delta":0.2800000011920929,"telemetry":{"engine":"lam_static","eps_mirsky":0.62,"maximal_envelope":1.35,"input_bytes":752944,"output_bytes":629499,"prune_pct":16.39497758133407,"slabs_probed":45,"kvblk_slab_hits":0,"lines_dropped_l0":2477,"snap_newline":19,"snap_utf8":0,"elapsed_ms":9.792251,"scan_mb_s":73.3297537504081,"utf8_valid":true,"windows_total":376,"windows_retained":369,"windows_ball_dropped":0,"windows_omp_dropped":7,"max_realized_delta":0.2790850400924683,"delta":0.2800000011920929,"windows_verbatim_rank":0,"windows_verbatim_maximal":0,"windows_skeleton_folded":0,"anchor_lines_preserved":0,"numerical_rank_r":0,"subspace_cond_kappa2":1.0,"qr_orthogonality_backward_err":0.0,"glivenko_mean_abs_innovation":0.0,"maximal_partial_sum_sup":0.0,"maximal_envelope_bound":0.0,"max_folded_residual":0.0,"requests":5,"cum_input_bytes":0,"cum_output_bytes":0,"cum_slab_hits":0,"cum_lines_dropped":0}}
+  },
+  "b1c_cylinder_bpe_24thr_hardened": {
+    "runtime_cpp": {"bytes": 750761, "tokens": 207592, "divergence": 0, "legacy_ms": 8212.060, "cold_par_ms": 19.985, "warm_par_ms": 0.436, "one_line_edit_ms": 4.409, "slabs_16k": 46},
+    "core_kernels_hip": {"bytes": 571487, "tokens": 202472, "divergence": 0, "legacy_ms": 9256.363, "cold_par_ms": 23.852, "warm_par_ms": 0.224, "one_line_edit_ms": 5.505, "slabs_16k": 35},
+    "cluster_expr_tsv": {"bytes": 371256, "tokens": 229625, "divergence": 0, "legacy_ms": 17473.619, "cold_par_ms": 54.822, "warm_par_ms": 0.180, "one_line_edit_ms": 37.533, "slabs_16k": 23}
+  },
+  "b2_p150a_stage2_verified": {
+    "l1_cb0_cb6_m64_kib": 174.0,
+    "l1_cb0_cb6_m256_kib": 585.0,
+    "strassen49_mac_ratio": 0.7722,
+    "strassen49_classical_diff_bits": 0,
+    "strassen49_prefix_leak_bits": 0,
+    "mxint8_ring_bytes": 4325376,
+    "mxint8_compression_ratio": 1.9394,
+    "mxint8_min_cosine": 0.99998307,
+    "mxint8_decode_m_le_8_lossless_bf16": true,
+    "decode_traces_precaptured": "27/27"
+  },
+  "b3_gfx906_stage3_silicon_verified": {
+    "post_turn3_source_gates": "18/18 PASS",
+    "isa_audit_total_kernels": 359,
+    "isa_audit_scratch_gt_0": 0,
+    "isa_audit_spills": 0,
+    "isa_audit_fdot2": 3936,
+    "radix_kth_k32_exact": true,
+    "radix_kth_sentinel": -1.0e30,
+    "fi_180cta_b_sc": 5,
+    "fi_180cta_min_hist": 16417,
+    "fi_180cta_pages_skipped": 216,
+    "fi_180cta_pages_total": 256,
+    "fi_180cta_false_negatives": 0,
+    "fi_180cta_surviving_max_diff": 0.0,
+    "moe_318_row0_bit_exact": true,
+    "moe_318_pruned_p150_routes": 19,
+    "moe_318_max_orig_sum_err": 9.267e-08
+  },
+  "b4_live_v195_health_pre_turn4": {"topology":"SB-M5-P2-192G-ERNIE55-PREVIEW-HLUT4","total_vram_gib":192,"ddr4_expert_spill_bytes":0,"max_kv":1048576,"seq_len":202284,"p150_attached":true,"has_echo_l43":false,"has_bundled_dspark":true,"dspark_block_size":5,"flashindexer_enabled":true,"total_prefill_tokens":240149,"total_decode_tokens":3,"spec_steps":0,"spec_drafted":0,"spec_accepted":0,"last_chunk_prefill_tok_s":659.2770109094013,"last_prefill_tok_s":790.6026683594671,"last_decode_tok_s":0.0,"ctx_read_tier":"none","ctx_read_tokens":0,"ctx_read_ms":0.0,"ctx_read_tok_s":0.0,"peak_ctx_read_tok_s":2218781.057156725,"kvblk_ddr4_slots":2048,"kvblk_ddr4_used":296,"p150_mxint8_prefill_calls":5038,"p150_strassen49_l1_kib_m64":174.0,"p150_strassen49_l1_kib_m256":585.0,"p150_mxint8_ring_bytes":4325376,"stage3_moe_coalesce_calls":0,"stage3_fi_page_skips":0,"stage3_fi_ball_skip_env":true,"mi50_devices":[{"hip_dev":0,"used_mib":32118.0,"free_mib":634.0,"bb_experts_per_layer":69,"echo_experts":0},{"hip_dev":1,"used_mib":32026.0,"free_mib":726.0,"bb_experts_per_layer":70,"echo_experts":0},{"hip_dev":2,"used_mib":32168.0,"free_mib":584.0,"bb_experts_per_layer":98,"echo_experts":0},{"hip_dev":3,"used_mib":15740.0,"free_mib":628.0,"bb_experts_per_layer":39,"echo_experts":0},{"hip_dev":4,"used_mib":14476.0,"free_mib":1892.0,"bb_experts_per_layer":49,"echo_experts":0}],"status":"ok","model_id":"ERNIE-5.5-Flash-Preview-WHT128-HLUT4","chat_template_detected":true,"tok_cache_hits":0,"tok_cache_misses":0,"tok_cache_mib":0.0,"stage1_kolmogorov_omp":{"engine":"lam_static","eps_mirsky":0.62,"maximal_envelope":1.35,"input_bytes":752944,"output_bytes":629499,"prune_pct":16.39497758133407,"slabs_probed":45,"kvblk_slab_hits":0,"lines_dropped_l0":2477,"snap_newline":19,"snap_utf8":0,"elapsed_ms":9.792251,"scan_mb_s":73.3297537504081,"utf8_valid":true,"windows_total":376,"windows_retained":369,"windows_ball_dropped":0,"windows_omp_dropped":7,"max_realized_delta":0.2790850400924683,"delta":0.2800000011920929,"windows_verbatim_rank":0,"windows_verbatim_maximal":0,"windows_skeleton_folded":0,"anchor_lines_preserved":0,"numerical_rank_r":0,"subspace_cond_kappa2":1.0,"qr_orthogonality_backward_err":0.0,"glivenko_mean_abs_innovation":0.0,"maximal_partial_sum_sup":0.0,"maximal_envelope_bound":0.0,"max_folded_residual":0.0,"requests":5,"cum_input_bytes":2544739,"cum_output_bytes":1612166,"cum_slab_hits":0,"cum_lines_dropped":4746}}
+}
