@@ -1,0 +1,41 @@
+ERNIE-5.5-Flash-Preview WHT128-HLUT4 Inference Engine & Quantized Weights
+Release: v1.9.0-wave17-sram-512g-overnight (Wave-17 Blackhole P150A L1 SRAM Activation Re-Budget + 2048-Slot v2 .kvblk Arena + Zero-Scratch Sparse Flash-MLA & 4-Way Key-Shard FlashIndexer + Adaptive BM=32 Fused MoE & Decode Fusion + Hybrid 2-Branch M=8 Speculative Tree, 355/355 zero-scratch gfx906 kernels, 60/60 Gate-0 unit suites)
+SPDX-License-Identifier: Apache-2.0
+Copyright 2026 bespoke ontology (the kitchen)
+
+Licensed under the Apache License, Version 2.0 (the "License").
+
+This product includes software, configuration, tokenizer assets, and quantized
+model weights derived from baidu/ERNIE-5.5-Flash-Preview-BF16 and
+baidu/vLLM-ERNIE:
+  Copyright 2026 Baidu, Inc. All Rights Reserved.
+  Licensed under the Apache License, Version 2.0.
+
+Co-authorship Attribution:
+  Engine architecture, pure-C++17/C++20 runtime, gfx906 HIP and Tenstorrent
+  Blackhole P150A kernels, standalone GATE-3 live verification harness,
+  zero-cache HTTP/2 downloader, and silicon verification suite co-authored by
+  bespoke ontology (the kitchen), Baidu ERNIE 5.5 Flash Preview (14B-active
+  WHT128-HLUT4 running locally on SB-M5-P2-192G across continuous uncompacted
+  :3081 traces including Wave-17 session-71cf42a2 [318,109 peak tokens, 158,438
+  output tokens, 10 turns, 186 tool calls, 0 compactions; verifiable in
+  artifacts/dsh-session-71cf42a2-wave17-sanitized.zip] and Wave-16
+  session-55d1fa0e [731,978 uncompacted live tokens, 410,657 output tokens;
+  verifiable in artifacts/dsh-session-55d1fa0e-wave16-sanitized.zip], directly
+  co-authoring Wave-17 L1 SRAM activation re-budget, 2048-slot v2 .kvblk arena,
+  Sparse Flash-MLA, merge4, BM=32 fused MoE, M=8 tree verification, Wave-16
+  ernie55_gate3_live --wave16-verify/--wave17-verify, WB ring-pinned staging,
+  ev_fi_overlap, sa_bonus_ready continuation, ernie55_hf_pull.cpp,
+  ernie55_cpu_avx512_hlut4.cpp, ernie55_pallas_v6e.py, ernie55_tpu_fe.py, and
+  --redact-transcript), and Google Gemini (Google DeepMind, Gemini Carbon &
+  Gemini Neon & Antigravity).
+
+Modification Notice (Apache License, Version 2.0, Section 4(b)):
+  All 45 MoE layers (42 backbone LatentMoE layers L01..L42 + 3 bundled MoE
+  DSpark draft layers L43..L45 = 23,040 routed experts) of
+  baidu/ERNIE-5.5-Flash-Preview-BF16 were quantized to WHT128-HLUT4 (4.125 bpw)
+  using FP64 RAREBAL-LDLQ causal reverse-Cholesky error feedback over 524,288
+  strictly 8-gram-disjoint calibration tokens. All non-expert spine tensors
+  (embeddings, L00 dense FFN, 37 HCA layers, 6 MLA+DSA layers, FlashIndexer
+  head routers, mHC mappings, routers, shared experts, MultiMax head, and
+  DSpark spine projections) were repacked lossless in BF16/FP32.

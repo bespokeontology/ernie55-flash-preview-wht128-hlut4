@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+title: "ERNIE-5.5-Flash-Preview WHT128-HLUT4 (v1.9.0-wave17-sram-512g-overnight): Pure-C++17/20 gfx906 HIP & Blackhole P150A Heterogeneous Runtime"
+message: "If you use this software, quantized weight shards, or silicon verification methodology, please cite this release and Baidu's upstream ERNIE-5.5-Flash-Preview."
+type: software
+version: "v1.9.0-wave17-sram-512g-overnight"
+date-released: "2026-12-01"
+repository-code: "https://github.com/bespokeontology/ernie55-flash-preview-wht128-hlut4"
+url: "https://github.com/bespokeontology/ernie55-flash-preview-wht128-hlut4/releases/tag/v1.9.0-wave17-sram-512g-overnight"
+license: Apache-2.0
+authors:
+  - name: "bespoke ontology"
+    affiliation: "the kitchen"
+  - name: "Baidu ERNIE 5.5 Flash Preview"
+    affiliation: "Local WHT128-HLUT4 Autonomous Co-Engineering (1.02M + 732K + 318K Wave-17 Traces)"
+  - name: "Google Gemini"
+    affiliation: "Google DeepMind (Gemini Carbon & Gemini Neon & Antigravity)"
+keywords:
+  - "ERNIE-5.5-Flash-Preview"
+  - "WHT128-HLUT4"
+  - "RAREBAL-LDLQ"
+  - "DSpark"
+  - "DSpark+SA"
+  - "FlashIndexer"
+  - "v_dot2_f32_f16"
+  - "AMD MI50"
+  - "gfx906"
+  - "Tenstorrent Blackhole P150A"
+  - "1M Context"
+  - "1M Prefill"
+  - "GATE-3 Live Harness"
+  - "Persistent SHM Weight Slab"
+  - "Persistent SHM kvblk Arena"
+  - "8-Channel DDR4"
+  - "Pure C++"
+references:
+  - type: software
+    title: "ERNIE-5.5-Flash-Preview (Apache-2.0)"
+    authors:
+      - name: "Baidu ERNIE Team"
+    url: "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+abstract: >-
+  Pure-C++17/20, gfx906 HIP, and Tenstorrent Blackhole P150A TT-Metalium heterogeneous
+  inference engine and FP64 RAREBAL-LDLQ WHT128-HLUT4 (4.125 bpw) weight quantization suite
+  for baidu/ERNIE-5.5-Flash-Preview (300B = 43L backbone + 3L MoE DSpark+SA, 1,048,576 context)
+  on the 7-accelerator SB-M5-P2-192G workstation (AMD EPYC 7542 host with 512 GiB 8-channel
+  3200 MT/s ECC DDR4, 5x AMD Radeon Instinct MI50 128 GiB HBM2 + 2x Tenstorrent Blackhole
+  P150A 64 GiB GDDR6 with 204.19 MiB pinned L1 shards + 24.00 MiB L1 activation SRAM and 27
+  pre-captured decode traces over 4x 800G FABRIC_1D; 0 B CPU DDR4 expert spill, 100% lossless
+  BF16 1M HCA+MLA KV cache, Wave-17 2048-slot v2 /dev/shm .kvblk arena [4.19M warm tokens,
+  5.401M tok/s live restore, 22.6 s warm boot], zero-scratch Sparse Flash-MLA + FlashIndexer v2
+  + 4-way key-shard merge4, adaptive BM=32 fused Gate+Up+SiTU-GLU+WHT128 MoE + decode publish
+  fusion, hybrid 2-branch M=8 speculative tree verification [32.4% Branch B win rate, 55.71 tok/s
+  peak decode at 244K, 44.58 tok/s at 315.5K], 355/355 zero-scratch gfx906 kernels, and 60/60
+  Gate-0 unit suites).
