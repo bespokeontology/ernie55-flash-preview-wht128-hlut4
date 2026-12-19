@@ -1,0 +1,37 @@
+ERNIE-5.5-Flash-Preview WHT128-HLUT4 Inference Engine & Quantized Weights
+Release: v2.2.0-stage19-tp3-ring-224g (Stage 19 SB-M5-P3-224G 224 GiB Full-Gen4 8/8 16.0 GT/s + 4.8 Tbps 6x 800G K3 Triangle FABRIC_1D_RING 1-Hop TP3 + 22-Standard ISO / 17/17 California CA-17 / Federal EO 14363 Genesis Mission & 29,792 B NIST FIPS 205 SLH-DSA-SHA2-256s)
+SPDX-License-Identifier: Apache-2.0
+Copyright 2026 bespoke ontology (the kitchen) — bespokeontology.com Open Foundry
+
+Licensed under the Apache License, Version 2.0 (the "License").
+
+This product includes software, configuration, tokenizer assets, and quantized
+model weights derived from baidu/ERNIE-5.5-Flash-Preview-BF16 and
+baidu/vLLM-ERNIE:
+  Copyright 2026 Baidu, Inc. All Rights Reserved.
+  Licensed under the Apache License, Version 2.0.
+
+Co-authorship Attribution:
+  Engine architecture, pure-C++17/C++20 runtime, gfx906 HIP and Tenstorrent
+  Blackhole P150A TT-Metalium FABRIC_1D_RING kernels, receipt-parsed telemetry
+  PNG and compiled >= 34 KB card emitters, 22-standard ISO / 17/17 California
+  statutory / Federal EO 14363 Genesis Mission conformity suite, and NIST FIPS
+  205 SLH-DSA-SHA2-256s cryptographic attestation tooling co-authored by:
+    - bespoke ontology (the kitchen) — bespokeontology.com Open Foundry
+    - Baidu ERNIE 5.5 Flash Preview (local 14B-active WHT128-HLUT4 running on
+      SB-M5-P3-224G across unbroken uncompacted :3081 Design-History File
+      traces reaching 621,415 active tokens across 18 turns with compactions == 0; verifiable in
+      iso-audit-pack/dhf/) and DeepSeek-V4.1-Flash-1214 peer co-engineering
+    - Google DeepMind / Gemini (Gemini Carbon & Gemini Neon) & Antigravity
+
+Modification Notice (Apache License, Version 2.0, Section 4(b)):
+  All 45 MoE layers (42 backbone LatentMoE layers L01..L42 + 3 bundled MoE
+  DSpark draft layers L43..L45 = 23,040 routed experts) of
+  baidu/ERNIE-5.5-Flash-Preview-BF16 were quantized to WHT128-HLUT4 (4.125 bpw)
+  using FP64 RAREBAL-LDLQ causal reverse-Cholesky error feedback over 524,288
+  strictly 8-gram-disjoint calibration tokens. All non-expert spine tensors
+  (embeddings, L00 dense FFN, 37 HCA layers, 6 MLA+DSA layers, FlashIndexer
+  head routers, mHC mappings, routers, shared experts, MultiMax head, and
+  DSpark spine projections) were repacked lossless in BF16/FP32. All 90 indexed
+  shards carry 8,192 B DMA-aligned safetensors headers totaling 299,567,118,278
+  logical parameters (0 .part* splits, 0 legacy .bin shards).

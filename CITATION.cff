@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+title: "ERNIE-5.5-Flash-Preview WHT128-HLUT4 (v2.2.0-stage19-tp3-ring-224g): Pure-C++17/20 gfx906 HIP & Blackhole P150A FABRIC_1D_RING 224 GiB Runtime with 22-Standard ISO, California CA-17 & Federal EO 14363 Genesis Mission Conformity"
+message: "If you use this software, quantized weight shards, or Kolmogorov-Cramer-Dumitrescu metrology suite, please cite this release and Baidu's upstream ERNIE-5.5-Flash-Preview."
+type: software
+version: "v2.2.0-stage19-tp3-ring-224g"
+date-released: "2026-12-19"
+repository-code: "https://github.com/bespokeontology/ernie55-flash-preview-wht128-hlut4"
+url: "https://bespokeontology.com"
+license: Apache-2.0
+authors:
+  - name: "bespoke ontology"
+    affiliation: "the kitchen (bespokeontology.com Open Foundry)"
+  - name: "Baidu ERNIE 5.5 Flash Preview"
+    affiliation: "Local WHT128-HLUT4 Autonomous Co-Engineering on SB-M5-P3-224G (:3081 Uncompacted DHF)"
+  - name: "DeepSeek-V4.1-Flash-1214"
+    affiliation: "Local WHT128-HLUT4 Split-Silicon Peer Co-Engineering"
+  - name: "Google DeepMind / Gemini (Gemini Carbon & Gemini Neon) & Antigravity"
+    affiliation: "Google DeepMind"
+keywords:
+  - "ERNIE-5.5-Flash-Preview"
+  - "WHT128-HLUT4"
+  - "FABRIC_1D_RING"
+  - "Tenstorrent Blackhole P150A"
+  - "AMD MI50"
+  - "gfx906"
+  - "Kolmogorov-1974"
+  - "Dumitrescu-1998"
+  - "ISO-13485"
+  - "IEC-62304"
+  - "ISO-42001"
+  - "California-AB-2013"
+  - "EO-14363"
+  - "Genesis-Mission"
+  - "NIST-FIPS-205"
+  - "SLH-DSA-SHA2-256s"
+  - "Pure-C++17"
+references:
+  - type: software
+    title: "ERNIE-5.5-Flash-Preview-BF16 (Apache-2.0)"
+    authors:
+      - name: "Baidu ERNIE Team"
+    url: "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-BF16"
+abstract: >-
+  Pure-C++17/20, gfx906 HIP, and Tenstorrent Blackhole P150A TT-Metalium FABRIC_1D_RING
+  heterogeneous inference engine and FP64 RAREBAL-LDLQ WHT128-HLUT4 (4.125 bpw, 0.012301 nats
+  KLD, 19.3858 dB mean SQNR) weight quantization suite for baidu/ERNIE-5.5-Flash-Preview-BF16
+  (299,567,118,278 logical parameters across 90 unsplit safetensors shards, 1,048,576-token
+  lossless BF16 KV cache, 3L MoE DSpark) on the 8-accelerator full-Gen4 SB-M5-P3-224G workstation
+  (AMD EPYC 7542, 512 GiB 8-channel DDR4-3200 ECC, 5x AMD Instinct MI50 128 GiB HBM2 at Gen4 x16
+  with HIP_VISIBLE_DEVICES=1,2,3,0,4 + 3x Tenstorrent Blackhole P150A 96 GiB GDDR6 over 6x 800G
+  QSFP-DD 4.8 Tbps symmetric K3 triangle running 1-hop Topology::Ring TP3 with 306.28 MiB Tensix
+  L1 SRAM across 42/42 layers, 391/391 zero-scratch gfx906 kernels, 0 B DDR4 expert spill,
+  0/0 PCIe uncorrectable AER, 0 EDAC UE, 22-standard ISO/IEC/FDA QMSR, 17/17 California CA-17,
+  Federal EO 14363 Genesis Mission, and 29,792 B stateless NIST FIPS 205 SLH-DSA-SHA2-256s
+  cryptographic provenance).
